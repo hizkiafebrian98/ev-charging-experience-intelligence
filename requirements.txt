@@ -1,0 +1,4 @@
+﻿# Project 03 - EV Charging Experience Intelligence
+# Add project-specific dependencies only when required.
+# Record validated package versions during development.
+# Existing scientific Python environment is maintained separately.
