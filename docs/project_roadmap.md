@@ -624,30 +624,116 @@ The measured improvement justifies retaining the transformer model despite its a
 
 ## Phase 6 — Complaint and Topic Intelligence
 
-**Objective:** Identify recurring customer complaint themes.
+**Status: COMPLETE**
 
-Potential methods:
-- TF-IDF and n-gram analysis.
-- LDA.
-- BERTopic, if justified.
-- Manual interpretation of representative reviews.
+### Objectives
+Identify recurring themes in EV charging application reviews and examine how these themes differ across rating groups, applications, and time periods.
 
-Analytical questions:
-- What complaints recur?
-- How do negative and positive reviews differ?
-- Which operational dimensions receive negative feedback?
-- Are there meaningful operator or temporal differences?
+### Completed work
 
-Deliverables:
-- Topic analysis.
-- Complaint findings.
-- Representative reviews.
-- Optional aspect analysis.
+- Reconstructed the English-language analysis population of 2,200 reviews.
+- Conducted unigram and bigram frequency analysis.
+- Calculated document prevalence across dissatisfied, neutral, and satisfied reviews.
+- Identified distinctive vocabulary using differences in document prevalence.
+- Constructed an LDA document-term matrix.
+- Evaluated 5-, 7-, and 9-topic LDA models.
+- Selected the seven-topic model based on thematic interpretability.
+- Examined dominant-topic distributions and mean topic proportions.
+- Reviewed representative documents and assigned interpretable topic labels.
+- Compared topic proportions across rating groups and applications.
+- Examined quarterly topic distributions, including dissatisfied-only analysis.
+- Documented sampling limitations and business implications.
 
-Acceptance criteria:
-- Themes supported by actual reviews.
-- Representative examples validated.
-- Interpretations distinguished from ground truth.
+### Final analytical output
+
+The seven interpreted topics are:
+
+1. Charger availability and status reliability.
+2. Charging network discovery and station coverage.
+3. App updates and software performance.
+4. Billing, pricing, and unexpected charges.
+5. Account registration and customer support.
+6. App usability and charging experience.
+7. Payment integration and charging initiation.
+
+### Deliverables
+
+- `notebooks/06_complaint_and_topic_intelligence.ipynb`
+- `docs/complaint_and_topic_intelligence.md`
+- Updated `docs/project_roadmap.md`
+
+### Acceptance criteria
+
+- [x] Lexical frequency and document prevalence analysis completed.
+- [x] Distinctive vocabulary comparison completed.
+- [x] LDA candidate models evaluated.
+- [x] Seven-topic model selected and interpreted.
+- [x] Representative reviews inspected.
+- [x] Rating-group and application-level comparisons completed.
+- [x] Temporal analysis completed with sampling limitations documented.
+- [x] Notebook findings documented.
+- [x] Standalone analytical report created.
+- [x] Business interpretation handoff established.
+
+### Key limitations
+
+- Topic proportions are descriptive, not statistically significant findings.
+- Reviews are rating-labeled rather than independently sentiment-annotated.
+- The sample is recent-review-oriented and uneven across applications and time.
+- Topic assignments are probabilistic and may overlap.
+- Findings do not establish causality or actual operational failure rates.
+
+---
+
+## Phase 7 — Business Interpretation
+
+**Status: NEXT**
+
+### Objective
+
+Translate the analytical findings from Phases 4, 5, and 6 into business insights and actionable recommendations for EV charging application providers.
+
+### Analytical scope
+
+1. Synthesize predictive modeling and complaint-topic findings.
+2. Identify the most important customer experience dimensions.
+3. Distinguish cross-application themes from application-specific patterns.
+4. Interpret the relationship between dissatisfaction predictions and complaint themes.
+5. Develop evidence-based improvement opportunities.
+6. Prioritize recommendations using customer impact, supporting evidence, and implementation feasibility.
+7. Document business implications, limitations, and recommendations.
+
+### Expected deliverables
+
+- `notebooks/07_business_interpretation.ipynb`
+- `docs/business_interpretation.md`
+- Updated `docs/project_roadmap.md`
+
+### Acceptance criteria
+
+- [ ] Predictive modeling and topic analysis findings synthesized.
+- [ ] Cross-application and application-specific insights distinguished.
+- [ ] Key customer experience issues identified.
+- [ ] Recommendations supported by analytical evidence.
+- [ ] Recommendations prioritized using explicit criteria.
+- [ ] Limitations and uncertainty documented.
+- [ ] Notebook and standalone report completed.
+- [ ] Roadmap updated and phase closure reviewed.
+
+### Planned output
+
+A business-oriented interpretation of the project findings, translating customer feedback patterns into prioritized product and operational improvement opportunities.
+
+---
+
+## Phase 8 — Streamlit Application and Portfolio Publication
+
+**Status: PLANNED**
+
+Develop a portfolio-facing application that communicates the project's analytical findings and demonstrates the practical application of NLP and predictive modeling.
+
+Detailed implementation scope will be finalized after Phase 7.
+
 
 ## Phase 7 — Business Interpretation
 
