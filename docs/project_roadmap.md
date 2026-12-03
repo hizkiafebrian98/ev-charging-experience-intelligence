@@ -12,18 +12,18 @@
 | Phase | Description | Status |
 |---:|---|---|
 | 0 | Project Initialization and Scope | Completed |
-| 1 | Dataset Acquisition and Source Assessment | In Progress — Git closure pending |
-| 2 | Data Quality and Exploratory Analysis | Not Started |
-| 3 | Text Preparation and Feature Engineering | Not Started |
-| 4 | Baseline Predictive Modeling | Not Started |
+| 1 | Dataset Acquisition and Source Assessment | Completed |
+| 2 | Data Quality and Exploratory Analysis | Completed |
+| 3 | Text Preparation and Feature Engineering | Work completed — Git closure pending |
+| 4 | Baseline Predictive Modeling | In Progress — initial baseline completed |
 | 5 | Advanced NLP Model | Not Started |
 | 6 | Complaint and Topic Intelligence | Not Started |
 | 7 | Business Interpretation | Not Started |
 | 8 | Streamlit Application and Portfolio Publication | Not Started |
 
-**Current phase:** Phase 1 — Dataset Acquisition and Source Assessment
+**Current phase:** Phase 3 — Formal closure pending.
 
-**Next phase:** Phase 2 — Data Quality and Exploratory Analysis
+**Next phase:** Phase 4 — Baseline Predictive Modeling (additional evaluation and experiments pending).
 
 ---
 
@@ -75,7 +75,7 @@ Acceptance criteria:
 
 ### Phase 1 — Acquisition Outcome and Decisions
 
-**Status:** Technical acquisition and validation completed. Formal phase closure pending Git review, commit, and push.
+**Status:** Complete — Git commit and push confirmed.
 
 #### Original dataset decision
 
@@ -105,7 +105,7 @@ Source: Apple App Store U.S. storefront customer-review RSS feeds.
 | Total acquired reviews | 2,250 |
 | Unique review IDs | 2,250 |
 | Duplicate review IDs | 0 |
-| Missing values | 0 |
+| Missing values in required acquisition fields | 0 |
 | Candidate binary modeling records | 2,064 |
 
 Raw dataset:
@@ -234,7 +234,7 @@ These belong to subsequent phases.
 - Text quality and language suitability are assessed.
 - Temporal and application-level differences are documented.
 - Sampling and class-imbalance risks are evaluated.
-- A defensible decision is made on whether to proceed with the 2,064 candidate binary observations.
+- A defensible decision is made on whether to proceed with the final 2,016 English-language binary observations.
 
 ### Documentation requirements
 
@@ -248,7 +248,7 @@ Proceed to Phase 3 only after the dataset's quality and suitability for text pre
 
 ### Phase 2 — Data Quality and Exploratory Analysis
 
-**Status: Complete — pending Git closure**
+**Status: Complete — Git commit and push confirmed.**
 
 **Deliverables:**
 - `notebooks/02_data_quality_and_eda.ipynb`
@@ -287,23 +287,126 @@ Proceed to Phase 3 only after the dataset's quality and suitability for text pre
 
 ### Phase 3 — Text Preparation and Feature Engineering
 
-**Status: Not started**
+**Status: Work completed — formal Git closure pending**
 
-**Planned activities:**
-- Establish the final modeling dataset.
-- Prepare review text for NLP.
-- Assess and apply appropriate text normalization.
-- Evaluate tokenization and text representation choices.
-- Build TF-IDF features.
-- Validate the resulting feature matrix and target labels.
+**Objective:** Prepare the validated English-language binary review population for NLP-based predictive modeling through conservative text normalization, reproducible dataset splitting, TF-IDF feature extraction, and feature validation.
 
-**Expected deliverables:**
-- Updated Phase 2 notebook and findings documentation.
-- Phase 3 notebook(s).
-- Reproducible text preparation and feature engineering workflow.
-- Documented preprocessing decisions.
+#### Completed activities
+
+1. Reproduced Phase 2 language detection and manual adjudication.
+2. Established the English-language binary modeling population.
+3. Combined review titles and review bodies.
+4. Applied conservative text normalization.
+5. Preserved negation, contractions, punctuation, numbers, and EV-related terminology.
+6. Established a stratified 80/20 training and testing split.
+7. Implemented TF-IDF feature extraction using unigrams and bigrams.
+8. Inspected vocabulary coverage and validated feature matrices.
+
+#### Final modeling population
+
+| Metric | Result |
+|---|---:|
+| Original reviews | 2,250 |
+| English-language reviews | 2,200 |
+| English-language binary reviews | 2,016 |
+| Dissatisfied | 1,524 |
+| Satisfied | 492 |
+| Dissatisfied proportion | 75.60% |
+| Satisfied proportion | 24.40% |
+
+#### Training and testing split
+
+| Dataset | Total | Dissatisfied | Satisfied |
+|---|---:|---:|---:|
+| Training | 1,612 | 1,219 | 393 |
+| Testing | 404 | 305 | 99 |
+| **Total** | **2,016** | **1,524** | **492** |
+
+Configuration:
+- Test size: 20%.
+- Stratification: enabled.
+- Random state: 42.
+
+#### TF-IDF configuration
+
+| Parameter | Value |
+|---|---|
+| N-gram range | (1, 2) |
+| Minimum document frequency | 2 |
+| Maximum document frequency | 0.95 |
+| Maximum features | None |
+| Sublinear term frequency | True |
+| Stopword removal | None |
+| Lowercase | False (text normalized beforehand) |
+
+The vectorizer was fitted exclusively on training data and subsequently applied to the test data.
+
+#### Feature extraction results
+
+| Metric | Training | Testing |
+|---|---:|---:|
+| Observations | 1,612 | 404 |
+| Features | 10,820 | 10,820 |
+| Non-zero entries | 93,393 | 20,944 |
+
+Training matrix sparsity: 99.46%.
+
+Feature validation confirmed consistent matrix dimensions, aligned labels, and no NaN or infinite values.
+
+#### Key preprocessing decisions
+
+- Preserve negation and contractions.
+- Retain EV-related technical terminology.
+- Avoid aggressive stemming and lemmatization.
+- Do not indiscriminately remove stopwords.
+- Do not apply arbitrary review-length filters.
+- Preserve the original rating-derived target labels.
+- Keep application identity and application version as metadata rather than initial text predictors.
+
+#### Deliverables
+
+- `notebooks/03_text_preparation_and_feature_engineering.ipynb`
+- `docs/text_preparation_and_feature_engineering.md`
+
+#### Acceptance criteria
+
+- Final modeling population established.
+- Language classification reproduced.
+- Text preparation and normalization completed.
+- Train/test split established reproducibly.
+- TF-IDF feature extraction completed.
+- Feature matrices validated.
+- Preprocessing decisions and methodological limitations documented.
+
+**Phase completion gate:** Technical work is complete. Formal closure requires documentation and notebook review, roadmap update, Git review, commit, and push.
 
 ## Phase 4 — Baseline Predictive Modeling
+
+**Status: In Progress — initial baseline completed; additional evaluation and formal closure pending.**
+
+### Initial baseline results
+
+The mandatory TF-IDF + Logistic Regression baseline has been trained and evaluated using the Phase 3 training and testing datasets.
+
+| Metric | Result |
+|---|---:|
+| Training observations | 1,612 |
+| Testing observations | 404 |
+| TF-IDF features | 10,820 |
+| Accuracy | 0.9208 |
+| Balanced accuracy | 0.8759 |
+| Macro F1 | 0.8891 |
+| Dissatisfied precision | 0.9333 |
+| Dissatisfied recall | 0.9639 |
+| Dissatisfied F1 | 0.9484 |
+| PR-AUC | 0.9703 |
+| Misclassified observations | 32 |
+
+The model used balanced class weights and a default classification threshold of 0.50.
+
+The initial evaluation, coefficient interpretation, and misclassification analysis have been completed.
+
+Further threshold analysis and alternative-model experiments remain proposed activities, not completed work.
 
 **Objective:** Establish a defensible classical NLP classification baseline.
 
@@ -453,15 +556,15 @@ Do not allow optional work to delay completion.
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0 | In Progress | Repository and foundational documentation being established |
-| 1 | Not Started | Dataset access not yet investigated |
-| 2 | Not Started | Awaiting validated dataset |
-| 3 | Not Started | Awaiting EDA |
-| 4 | Not Started | Mandatory baseline |
-| 5 | Not Started | Conditional advanced modeling |
-| 6 | Not Started | Complaint and topic analysis |
-| 7 | Not Started | Business interpretation |
-| 8 | Not Started | Application and publication |
+| 0 | Completed | Repository foundation and initial documentation established; GitHub push confirmed. |
+| 1 | Completed | Apple App Store review dataset acquired, assessed, documented, committed, and pushed. |
+| 2 | Completed | Data quality, language, temporal coverage, rating distribution, and modeling feasibility documented, committed, and pushed. |
+| 3 | Work completed — Git closure pending | Text preparation, normalization, stratified split, TF-IDF extraction, and feature validation completed. Documentation created; final Git review and closure pending. |
+| 4 | In Progress | Initial TF-IDF + Logistic Regression baseline trained and evaluated. Additional evaluation and formal documentation pending. |
+| 5 | Not Started | Conditional advanced NLP modeling. |
+| 6 | Not Started | Complaint and topic intelligence. |
+| 7 | Not Started | Business interpretation. |
+| 8 | Not Started | Streamlit application and portfolio publication.
 
 ---
 
