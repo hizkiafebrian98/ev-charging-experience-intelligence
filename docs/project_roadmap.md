@@ -7,23 +7,21 @@
 
 ---
 
-# Project Progress Tracker
-
 | Phase | Description | Status |
 |---:|---|---|
 | 0 | Project Initialization and Scope | Completed |
 | 1 | Dataset Acquisition and Source Assessment | Completed |
 | 2 | Data Quality and Exploratory Analysis | Completed |
-| 3 | Text Preparation and Feature Engineering | Work completed — Git closure pending |
-| 4 | Baseline Predictive Modeling | In Progress — initial baseline completed |
-| 5 | Advanced NLP Model | Not Started |
+| 3 | Text Preparation and Feature Engineering | Completed |
+| 4 | Baseline Predictive Modeling | Analytical work completed — Git closure pending |
+| 5 | Advanced NLP Model | Not Started — Conditional |
 | 6 | Complaint and Topic Intelligence | Not Started |
 | 7 | Business Interpretation | Not Started |
 | 8 | Streamlit Application and Portfolio Publication | Not Started |
 
-**Current phase:** Phase 3 — Formal closure pending.
+**Current phase:** Phase 4 — Baseline Predictive Modeling (formal Git closure pending)
 
-**Next phase:** Phase 4 — Baseline Predictive Modeling (additional evaluation and experiments pending).
+**Next phase:** Phase 5 — Advanced NLP Model (conditional; subject to feasibility and project timeline)
 
 ---
 
@@ -287,7 +285,7 @@ Proceed to Phase 3 only after the dataset's quality and suitability for text pre
 
 ### Phase 3 — Text Preparation and Feature Engineering
 
-**Status: Work completed — formal Git closure pending**
+**Status:** Complete — Git commit and push confirmed.
 
 **Objective:** Prepare the validated English-language binary review population for NLP-based predictive modeling through conservative text normalization, reproducible dataset splitting, TF-IDF feature extraction, and feature validation.
 
@@ -382,7 +380,7 @@ Feature validation confirmed consistent matrix dimensions, aligned labels, and n
 
 ## Phase 4 — Baseline Predictive Modeling
 
-**Status: In Progress — initial baseline completed; additional evaluation and formal closure pending.**
+**Status:** Analytical work completed — formal Git closure pending.
 
 ### Initial baseline results
 
@@ -431,6 +429,88 @@ Acceptance criteria:
 - Evaluation completed.
 - Errors inspected.
 - Limitations documented.
+
+### Phase 4 — Baseline Predictive Modeling: Completion Record
+
+**Status:** Analytical work completed — formal Git closure pending.
+
+**Completed deliverables:**
+- `notebooks/04_baseline_predictive_modeling.ipynb`
+- Updated Phase 4 modeling documentation and findings within the notebook.
+
+**Modeling population:**
+- Training observations: 1,612.
+- Test observations: 404.
+- Features: 10,820 TF-IDF features.
+- Positive class: Dissatisfied (1).
+
+**Baseline model: Logistic Regression**
+
+Configuration:
+- TF-IDF with unigram and bigram features.
+- `min_df=2`, `max_df=0.95`.
+- `sublinear_tf=True`.
+- `class_weight="balanced"`.
+- Classification threshold: 0.50.
+
+**Cross-validated threshold analysis:**
+- Five-fold stratified cross-validation.
+- Evaluated thresholds from 0.30 to 0.70.
+- Selected threshold: 0.50.
+- At this threshold: precision 0.9210, recall 0.9664, F1 0.9432, and balanced accuracy 0.8547.
+- Threshold selection prioritized dissatisfaction recall while maintaining strong F1.
+
+**Alternative model: Linear SVM**
+
+Cross-validated comparison:
+
+| Metric | Logistic Regression | Linear SVM |
+|---|---:|---:|
+| Precision | 0.9210 | 0.9139 |
+| Recall | 0.9664 | 0.9754 |
+| F1 | 0.9432 | 0.9437 |
+| Balanced accuracy | 0.8547 | 0.8452 |
+| Average precision | 0.9706 | 0.9676 |
+
+Logistic Regression was retained as the primary model because of its higher average precision and balanced accuracy, alongside probability-based threshold analysis. Linear SVM remained a useful challenger with slightly higher recall.
+
+**Final held-out test evaluation — Logistic Regression:**
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.9208 |
+| Balanced accuracy | 0.8759 |
+| Macro F1 | 0.8891 |
+| Dissatisfied precision | 0.9333 |
+| Dissatisfied recall | 0.9639 |
+| Dissatisfied F1 | 0.9484 |
+| Average precision | 0.9703 |
+
+Confusion matrix:
+
+| Actual / Predicted | Satisfied | Dissatisfied |
+|---|---:|---:|
+| Satisfied | 78 | 21 |
+| Dissatisfied | 11 | 294 |
+
+**Key findings:**
+- 372 of 404 test observations were correctly classified.
+- Eleven dissatisfied reviews were missed.
+- Twenty-one satisfied reviews were incorrectly flagged as dissatisfied.
+- The model achieved 96.39% recall for rating-derived dissatisfaction on the held-out test set.
+- Model performance is promising but must be interpreted within the dataset's sampling and labeling limitations.
+
+**Important limitations:**
+- The target is derived from customer ratings, not independent sentiment annotations.
+- The sample consists of recent-oriented reviews from five applications in the U.S. App Store storefront.
+- The results do not establish objective application quality or represent all EV charging customers.
+- Model associations do not establish causal relationships.
+
+**Phase 4 conclusion:**
+
+The mandatory classical NLP baseline has been established, evaluated, compared with an alternative model, and tested on an untouched held-out test set. Logistic Regression is retained as the primary model.
+
+The project can proceed to Phase 5, subject to its conditional scope and feasibility assessment.
 
 ## Phase 5 — Advanced NLP Model
 
