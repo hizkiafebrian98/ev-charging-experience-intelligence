@@ -7,21 +7,23 @@
 
 ---
 
+# Project Progress Tracker
+
 | Phase | Description | Status |
 |---:|---|---|
 | 0 | Project Initialization and Scope | Completed |
 | 1 | Dataset Acquisition and Source Assessment | Completed |
 | 2 | Data Quality and Exploratory Analysis | Completed |
 | 3 | Text Preparation and Feature Engineering | Completed |
-| 4 | Baseline Predictive Modeling | Analytical work completed — Git closure pending |
-| 5 | Advanced NLP Model | Not Started — Conditional |
-| 6 | Complaint and Topic Intelligence | Not Started |
-| 7 | Business Interpretation | Not Started |
-| 8 | Streamlit Application and Portfolio Publication | Not Started |
+| 4 | Baseline Predictive Modeling | Completed |
+| 5 | Advanced NLP Model | Completed |
+| 6 | Complaint and Topic Intelligence | Next |
+| 7 | Business Interpretation | Pending |
+| 8 | Streamlit Application and Portfolio Publication | Pending |
 
-**Current phase:** Phase 4 — Baseline Predictive Modeling (formal Git closure pending)
+**Current phase:** Phase 5 — Advanced NLP Model (closure and Git review).
 
-**Next phase:** Phase 5 — Advanced NLP Model (conditional; subject to feasibility and project timeline)
+**Next phase:** Phase 6 — Complaint and Topic Intelligence.
 
 ---
 
@@ -535,6 +537,90 @@ Acceptance criteria:
 - Decision documented.
 
 This phase may be deferred if advanced modeling threatens the project deadline.
+
+
+## Phase 5 — Advanced NLP Model
+
+**Status: Complete — documentation prepared; Git closure pending.**
+
+### Objective
+
+Assess whether a pretrained transformer model provides meaningful improvement over the classical NLP baseline for rating-derived customer dissatisfaction classification.
+
+### Completed activities
+
+- Restored the original Phase 4 modeling population and train/test partition.
+- Reconstructed the original language classification, manual overrides, and text normalization.
+- Assessed DistilBERT token-length distribution.
+- Selected a maximum sequence length of 256 tokens.
+- Prepared PyTorch training, validation, and test datasets.
+- Applied balanced class weights during training.
+- Fine-tuned `distilbert-base-uncased` for up to three epochs on CPU.
+- Selected the Epoch 2 checkpoint using validation Macro F1.
+- Evaluated the selected checkpoint on the untouched held-out test set.
+- Compared DistilBERT with the Phase 4 TF-IDF and Logistic Regression baseline using the same 404 test observations.
+- Assessed computational feasibility and documented limitations.
+
+### Training and validation results
+
+| Metric | Result |
+|---|---:|
+| Selected checkpoint | Epoch 2 |
+| Best validation Macro F1 | 0.9312 |
+| Validation Accuracy | 0.9506 |
+| Validation Balanced Accuracy | 0.9237 |
+| Approximate training time | 28.35 minutes |
+
+### Final held-out test results
+
+| Metric | Logistic Regression | DistilBERT |
+|---|---:|---:|
+| Accuracy | 0.9208 | 0.9332 |
+| Balanced Accuracy | 0.8759 | 0.8977 |
+| Macro F1 | 0.8891 | 0.9074 |
+| Average Precision | 0.9703 | 0.9744 |
+| Dissatisfied Precision | 0.9333 | 0.9455 |
+| Dissatisfied Recall | 0.9639 | 0.9672 |
+| Dissatisfied F1 | 0.9484 | 0.9562 |
+| Total errors | 32 | 27 |
+
+### Model-selection decision
+
+DistilBERT is retained as the primary predictive model because it outperformed Logistic Regression across all seven reported test metrics and reduced classification errors from 32 to 27.
+
+Logistic Regression remains the lightweight baseline.
+
+The measured improvement justifies retaining the transformer model despite its additional computational cost. No further model tuning is planned within this phase.
+
+### Limitations
+
+- The target is a rating-derived dissatisfaction proxy, not independently annotated sentiment.
+- The sample is recent-review-oriented and not representative of all EV charging customers.
+- The held-out test set is internal; independent external validation was not available.
+- Statistical significance of the model performance differences has not been established.
+- DistilBERT has higher computational requirements than the classical baseline.
+- Predictive associations do not establish causality.
+
+### Deliverables
+
+- `notebooks/05_advanced_nlp_model.ipynb`
+- `docs/advanced_nlp_model.md`
+- Updated `docs/project_roadmap.md`
+
+### Acceptance criteria
+
+- [x] Advanced model trained successfully.
+- [x] Validation-based checkpoint selection completed.
+- [x] Final evaluation performed on the original held-out test set.
+- [x] Comparison with the Phase 4 baseline completed on the same test observations.
+- [x] Computational feasibility assessed.
+- [x] Model-selection decision documented.
+- [x] Limitations documented.
+
+**Phase 5 conclusion:** Advanced NLP demonstrated a measurable improvement over the classical baseline. DistilBERT is selected as the primary predictive model.
+
+**Next phase:** Phase 6 — Complaint and Topic Intelligence.
+
 
 ## Phase 6 — Complaint and Topic Intelligence
 
