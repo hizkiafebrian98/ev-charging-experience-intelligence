@@ -42,3 +42,6 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Raw datasets — private/local only
+/data/raw/

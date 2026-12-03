@@ -7,19 +7,23 @@
 
 ---
 
-## Phase Overview
+# Project Progress Tracker
 
-| Phase | Description | Estimated Duration | Initial Status |
-|---|---|---:|---|
-| 0 | Project Initialization and Scope | 0.5 day | In Progress |
-| 1 | Dataset Acquisition and Source Assessment | 1.5 days | Not Started |
-| 2 | Data Quality and Exploratory Analysis | 2 days | Not Started |
-| 3 | Text Preparation and Feature Engineering | 1.5 days | Not Started |
-| 4 | Baseline Predictive Modeling | 2 days | Not Started |
-| 5 | Advanced NLP Model | 2 days | Not Started |
-| 6 | Complaint and Topic Intelligence | 1.5 days | Not Started |
-| 7 | Business Interpretation | 1 day | Not Started |
-| 8 | Streamlit Application and Portfolio Publication | 2 days | Not Started |
+| Phase | Description | Status |
+|---:|---|---|
+| 0 | Project Initialization and Scope | Completed |
+| 1 | Dataset Acquisition and Source Assessment | In Progress — Git closure pending |
+| 2 | Data Quality and Exploratory Analysis | Not Started |
+| 3 | Text Preparation and Feature Engineering | Not Started |
+| 4 | Baseline Predictive Modeling | Not Started |
+| 5 | Advanced NLP Model | Not Started |
+| 6 | Complaint and Topic Intelligence | Not Started |
+| 7 | Business Interpretation | Not Started |
+| 8 | Streamlit Application and Portfolio Publication | Not Started |
+
+**Current phase:** Phase 1 — Dataset Acquisition and Source Assessment
+
+**Next phase:** Phase 2 — Data Quality and Exploratory Analysis
 
 ---
 
@@ -69,6 +73,81 @@ Acceptance criteria:
 
 **Deadline:** Maximum two working days for acquisition.
 
+### Phase 1 — Acquisition Outcome and Decisions
+
+**Status:** Technical acquisition and validation completed. Formal phase closure pending Git review, commit, and push.
+
+#### Original dataset decision
+
+The original research dataset described in *Understanding EV Charging Pain Points Through Deep Learning Analysis* (2025) could not be verified as publicly downloadable within the acquisition window.
+
+The project therefore adopted an alternative dataset based on publicly accessible Apple App Store reviews of EV charging applications.
+
+#### Selected replacement dataset
+
+Five applications were selected:
+
+- ChargePoint
+- PlugShare
+- EVgo
+- Electrify America
+- Blink Charging
+
+Source: Apple App Store U.S. storefront customer-review RSS feeds.
+
+#### Acquisition results
+
+| Metric | Result |
+|---|---:|
+| Applications | 5 |
+| Pages per application | 9 |
+| Reviews per application | 450 |
+| Total acquired reviews | 2,250 |
+| Unique review IDs | 2,250 |
+| Duplicate review IDs | 0 |
+| Missing values | 0 |
+| Candidate binary modeling records | 2,064 |
+
+Raw dataset:
+
+`data/raw/apple_app_store_ev_charging_reviews.csv`
+
+The raw dataset remains local and is excluded from Git.
+
+#### Target-label decision
+
+- 1–2 stars: Dissatisfied
+- 3 stars: Neutral — excluded from initial binary modeling
+- 4–5 stars: Satisfied
+
+Candidate binary modeling distribution:
+
+- Dissatisfied: 1,547 (75.0%)
+- Satisfied: 517 (25.0%)
+
+Rating will be used only to derive the target and will not be included as a model predictor.
+
+#### Important limitations
+
+1. The acquired sample is below the original preferred target of 5,000 usable records.
+2. The sample is based on recent accessible RSS pages, not a random sample of all historical reviews.
+3. Review date coverage differs substantially across applications.
+4. Rating distributions differ considerably across applications.
+5. The U.S. storefront does not establish reviewer country of residence.
+6. The public RSS endpoint is not documented as a customer-review retrieval endpoint in Apple's published Search API documentation.
+7. Raw review content will not be included in the public repository pending a clearer data-use assessment.
+
+#### Phase 1 decision
+
+The 2,250-review dataset is accepted as a candidate for further analytical assessment.
+
+Its suitability for predictive modeling remains subject to Phase 2 data quality, text quality, language, class distribution, and sampling-bias investigation.
+
+**Key deliverables:**
+- `notebooks/01_dataset_acquisition.ipynb`
+- `docs/data_source_and_dictionary.md`
+- `data/raw/apple_app_store_ev_charging_reviews.csv` (local only)
+
 ## Phase 2 — Data Quality and Exploratory Analysis
 
 **Objective:** Understand the dataset and determine its suitability for dissatisfaction prediction.
@@ -92,6 +171,80 @@ Acceptance criteria:
 - Rating distribution inspected.
 - Target definition justified.
 - Modeling dataset approved.
+
+## Phase 2 — Data Quality and Exploratory Analysis
+
+**Estimated duration:** 2 working days
+
+**Status:** Not Started
+
+### Objective
+
+Assess the quality, composition, and analytical suitability of the acquired EV charging mobile application review dataset before text preprocessing and predictive modeling.
+
+### Analytical questions
+
+1. Are review records complete, valid, and internally consistent?
+2. Are there duplicate records or duplicate review content?
+3. What is the distribution of ratings and candidate dissatisfaction labels?
+4. How does review volume and rating distribution vary by application?
+5. What are the characteristics of review titles and review text?
+6. What is the distribution of review length?
+7. What languages are represented?
+8. What review periods and application versions are covered?
+9. Are there systematic differences between applications that could affect model generalization?
+10. Is the available sample sufficiently suitable for the planned binary classification task?
+
+### Scope
+
+**Included:**
+- Dataset dimensions, columns, and data types.
+- Missing-value and duplicate assessment.
+- Review ID and text integrity checks.
+- Rating and candidate-label distributions.
+- Application-level comparisons.
+- Review length and text characteristics.
+- Language inspection.
+- Review timestamp and application-version coverage.
+- Sampling limitations and class imbalance.
+- Final dataset feasibility assessment.
+
+**Excluded:**
+- Text preprocessing and normalization.
+- TF-IDF feature engineering.
+- Model training.
+- Predictive performance evaluation.
+- Topic modeling.
+
+These belong to subsequent phases.
+
+### Expected outputs
+
+1. `notebooks/02_data_quality_and_eda.ipynb`
+2. `docs/data_quality_findings.md`
+3. Validated dataset-quality findings.
+4. Final target-label decision.
+5. Modeling dataset feasibility decision.
+
+### Acceptance criteria
+
+- Dataset integrity checks are completed.
+- Duplicate and missing-value findings are documented.
+- Rating and label distributions are validated.
+- Text quality and language suitability are assessed.
+- Temporal and application-level differences are documented.
+- Sampling and class-imbalance risks are evaluated.
+- A defensible decision is made on whether to proceed with the 2,064 candidate binary observations.
+
+### Documentation requirements
+
+Record important validated findings in `docs/data_quality_findings.md`.
+
+Keep the original raw dataset unchanged.
+
+### Phase completion gate
+
+Proceed to Phase 3 only after the dataset's quality and suitability for text preparation and binary dissatisfaction classification have been established.
 
 ## Phase 3 — Text Preparation and Feature Engineering
 
