@@ -246,26 +246,62 @@ Keep the original raw dataset unchanged.
 
 Proceed to Phase 3 only after the dataset's quality and suitability for text preparation and binary dissatisfaction classification have been established.
 
-## Phase 3 — Text Preparation and Feature Engineering
+### Phase 2 — Data Quality and Exploratory Analysis
 
-**Objective:** Build a reproducible text preparation and feature engineering pipeline.
+**Status: Complete — pending Git closure**
 
-Analytical questions:
-- Which text cleaning operations are necessary?
-- Which records are unusable?
-- How should duplicate reviews be handled?
-- Which text features are appropriate?
+**Deliverables:**
+- `notebooks/02_data_quality_and_eda.ipynb`
+- `docs/data_quality_findings.md`
 
-Deliverables:
-- Preprocessing pipeline.
-- Prepared modeling dataset.
-- Preprocessing documentation.
+**Completed activities:**
+- Independent raw dataset reload and schema validation.
+- Missing-value, duplicate, and rating integrity assessment.
+- Rating distribution and candidate target definition.
+- Application-level satisfaction distribution analysis.
+- Review text length, completeness, and duplicate-text assessment.
+- Language detection with `langdetect` and `langid`, followed by manual adjudication of 40 flagged records.
+- Review date coverage and monthly distribution analysis.
+- App-version completeness and distribution analysis.
+- Sampling limitations and final dataset feasibility assessment.
 
-Acceptance criteria:
-- Text quality validated.
-- Cleaning decisions documented.
-- Negation and meaningful language preserved.
-- Train/test separation protected against leakage.
+**Final dataset assessment:**
+- Original records: 2,250.
+- English-language reviews: 2,200.
+- Confirmed non-English reviews: 17.
+- Ambiguous reviews: 33.
+- Final binary modeling population: 2,016.
+  - Dissatisfied: 1,524 (75.60%).
+  - Satisfied: 492 (24.40%).
+
+**Key decisions:**
+- Retain the original raw dataset unchanged.
+- Exclude neutral ratings from binary classification.
+- Exclude confirmed non-English and ambiguous reviews from the English-language modeling population.
+- Use rating-derived satisfaction labels as proxies, not independent sentiment annotations.
+- Preserve application identity, app version, and review date as metadata.
+- Proceed with a baseline TF-IDF and Logistic Regression model.
+- Acknowledge temporal sampling bias, class imbalance, and application-specific differences.
+
+**Acceptance criteria:** Data quality assessment, language assessment, temporal and version coverage, sampling limitations, and modeling feasibility documented.
+
+### Phase 3 — Text Preparation and Feature Engineering
+
+**Status: Not started**
+
+**Planned activities:**
+- Establish the final modeling dataset.
+- Prepare review text for NLP.
+- Assess and apply appropriate text normalization.
+- Evaluate tokenization and text representation choices.
+- Build TF-IDF features.
+- Validate the resulting feature matrix and target labels.
+
+**Expected deliverables:**
+- Updated Phase 2 notebook and findings documentation.
+- Phase 3 notebook(s).
+- Reproducible text preparation and feature engineering workflow.
+- Documented preprocessing decisions.
 
 ## Phase 4 — Baseline Predictive Modeling
 
