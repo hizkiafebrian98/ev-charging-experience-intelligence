@@ -45,3 +45,6 @@ Thumbs.db
 
 # Raw datasets — private/local only
 /data/raw/
+# Deployment assets — safe aggregate data and application models
+!data/processed/*.csv
+!models/*.joblib

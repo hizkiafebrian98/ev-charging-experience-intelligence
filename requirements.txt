@@ -1,4 +1,10 @@
-﻿# Project 03 - EV Charging Experience Intelligence
-# Add project-specific dependencies only when required.
-# Record validated package versions during development.
-# Existing scientific Python environment is maintained separately.
+# Project 03 - EV Charging Experience Intelligence
+# Runtime dependencies for the Streamlit application
+# Validated environment: Python 3.12.16
+
+streamlit==1.67.0
+plotly==7.2.0
+pandas==3.0.3
+numpy==2.5.4
+scikit-learn==1.9.1
+joblib==1.6.0
